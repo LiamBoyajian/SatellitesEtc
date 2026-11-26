@@ -5,13 +5,13 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     
-    Camera cam;
+    public Camera cam;
 
-    private float maxLookHeight = 90f;
+    private readonly float _maxLookHeight = 90f;
+    private float _pitch = 0f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        cam = GetComponent<Camera>();
         if (cam == null) throw new Exception("Camera child not found");
     }
 
@@ -35,11 +35,17 @@ public class Player : MonoBehaviour
             return;
         }
         Vector2 mouseDelta = mousePos - lastMousePos.Value;
-        //if (Math.Abs(mouseDelta.x + transform.rotation.y) > maxLookHeight)
+        float xChange = mouseDelta.x;
+        float yAngle = (-mouseDelta.y) + cam.transform.rotation.x;
+        if (mouseDelta.y != 0f)
+        {
+            _pitch = Math.Clamp(yAngle + _pitch, -_maxLookHeight, _maxLookHeight);
+            cam.transform.localRotation = Quaternion.Euler(_pitch, 0f, 0f);
             
-        //transform.Rotate(mouseDelta.y, mouseDelta.x, 0);
-        transform.Rotate(mouseDelta.y, 0, 0);
-        lastMousePos = mousePos;
+        }
 
+        transform.Rotate(0, xChange, 0);
+        
+        lastMousePos = mousePos;
     }
 }
