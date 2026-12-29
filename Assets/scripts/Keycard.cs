@@ -1,11 +1,6 @@
-using interfaces;
-using UnityEditor.Experimental.GraphView;
-using UnityEngine;
+using abstracts;
 
-namespace Scenes
+public class Keycard : AbstractItem
 {
-    public class Keycard : AbstractItem
-    {
         
-    }
 }

@@ -1,8 +1,4 @@
-using System;
-using System.Globalization;
-using UnityEngine;
-
-namespace Scenes.classes
+namespace library
 {
     public struct ScaledFloat
     {

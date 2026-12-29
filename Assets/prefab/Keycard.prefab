@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 5520704679284671684}
   - component: {fileID: 1785650195536101544}
   - component: {fileID: -7982836877352729076}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Keycard
   m_TagString: Interactable
   m_Icon: {fileID: 0}
@@ -108,7 +108,7 @@ BoxCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3

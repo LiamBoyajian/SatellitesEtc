@@ -1,4 +1,5 @@
 using System;
+using library;
 using player;
 using Scenes.classes;
 using UnityEngine;
@@ -32,7 +33,7 @@ public class Player : MonoBehaviour
     Vector3 velocity = Vector3.zero;
 
     // ----- Item Fields -----
-    private Interactor _interact = new();
+    public Interactor interactor;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -40,7 +41,7 @@ public class Player : MonoBehaviour
         // ----- Ensure Fields Are Non-Null -----
         Util.EnsureInitialized(cam, "PlayerCam");
         Util.EnsureInitialized(characterController, "PlayerCharacterController");
-
+        Util.EnsureInitialized(interactor, "Interactor");
         move = InputSystem.actions.FindAction("Move");
         jump = InputSystem.actions.FindAction("Jump");
         crouch = InputSystem.actions.FindAction("Crouch");
@@ -64,7 +65,7 @@ public class Player : MonoBehaviour
     {
         if (interact.triggered)
         {
-            
+            interactor.Interact();
         }
     }
 
