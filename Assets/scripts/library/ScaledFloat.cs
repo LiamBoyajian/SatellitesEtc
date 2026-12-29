@@ -29,7 +29,7 @@ namespace Scenes.classes
             
         public static implicit operator float(ScaledFloat scale) => scale.Value * scale.Scale;
 
-        public string ToString()
+        public override string ToString()
         {
             return $"{Value}*{Scale}";
         }
