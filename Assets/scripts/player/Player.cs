@@ -41,7 +41,7 @@ public class Player : MonoBehaviour
         // ----- Ensure Fields Are Non-Null -----
         Util.EnsureInitialized(cam, "PlayerCam");
         Util.EnsureInitialized(characterController, "PlayerCharacterController");
-        Util.EnsureInitialized(interactor, "Interactor");
+
         move = InputSystem.actions.FindAction("Move");
         jump = InputSystem.actions.FindAction("Jump");
         crouch = InputSystem.actions.FindAction("Crouch");

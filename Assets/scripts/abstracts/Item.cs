@@ -36,7 +36,7 @@ namespace abstracts
         {
             transform.SetParent(null); 
             if (dropPoint is { } dp) transform.localPosition = dp;
-            transform.localRotation = new  Quaternion(0,0,0,0);
+            transform.localRotation = new  Quaternion(0,0,0,1);
             
             ToggleFields(false);
         }

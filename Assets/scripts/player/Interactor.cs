@@ -27,9 +27,15 @@ namespace player
             if (HeldItem is not null)
             {
                 var placementRay = Physics.Raycast(cam.transform.position,cam.transform.forward,out RaycastHit hit, InteractReach);
-                if (hit.collider is not null) return false;
-                var dropPos = cam.transform.position;
-                dropPos += cam.transform.forward;
+                Vector3 dropPos = cam.transform.position;
+                if (!placementRay)
+                {
+                    dropPos　+= cam.transform.forward;
+                }
+                else
+                {
+                    dropPos = hit.point - cam.transform.forward * .2f; 
+                }
                 HeldItem.Drop(dropPos);
                 HeldItem = null;
                 return false;
