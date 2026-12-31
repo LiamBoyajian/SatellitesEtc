@@ -6,6 +6,10 @@ namespace library
         Chase,
         Follow,
         Hide,
+        Flee,
+        Idle,
+        Guard,
+        Investigate
             
     }
 }

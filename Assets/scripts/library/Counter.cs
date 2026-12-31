@@ -1,26 +1,27 @@
 using System;
+using UnityEngine;
 
 namespace library
 {
-    public struct Counter
+    public class Counter
     {
-        public int Value
+        public float Value
         {
             get;
             private set;
         }
-        public int Max {
+        public float Max {
             get;
             private set;
         }
 
-        public int Min
+        public float Min
         {
             get;
             private set;
         }
 
-        public Counter(int min, int max, int? value = null)
+        public Counter(float min, float max, float? value = null)
         {
             if (min >= max) throw new ArgumentException("min must be less than max");
             Min = min;
@@ -28,29 +29,16 @@ namespace library
             Value = value ?? min;
         }
         
-        public bool Push(bool loop = false)
+        public bool Push(float v)
         {
-            var startEqual = Value == Max;
-            if (startEqual)
-            {
-                if (loop) Value = Min;
-            }
-            else
-            {
-                ++Value;
-            }
-            return startEqual || Value == Max;
-        }
-
-        public bool Pop()
-        {
-            var startEqual = Value == Min;
+            var startEqual = Mathf.Approximately(Value, Max);
             if (!startEqual)
             {
-                --Value;
+                Value = Math.Min(Max, Value + v);
             }
-            return startEqual || Value == Min;
+            return startEqual || Mathf.Approximately(Value, Max);
         }
+        
 
         public void Reset()
         {
@@ -59,12 +47,12 @@ namespace library
 
         public bool AtMax()
         {
-            return Value == Max;
+            return Mathf.Approximately(Value, Max);
         }
 
         public bool AtMin()
         {
-            return Value == Min;
+            return Mathf.Approximately(Value, Min);
         }
         
     }

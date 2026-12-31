@@ -1,9 +1,11 @@
+using System;
 using System.Collections.Generic;
 using library;
 using Scenes.classes;
 using UnityEditor.Rendering.Universal;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class EnemyAi : MonoBehaviour
 {
@@ -38,42 +40,42 @@ public class EnemyAi : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        AiFrame(_state);
+        AiFrame();
     }
 
-    private void AiFrame(AiState state)
+    private void AiFrame()
     {
         
         var vectorToPlayer = player.transform.position - transform.position;
-        if (vectorToPlayer.magnitude <= _sightRange.Value)
+        var ray = Physics.Raycast(transform.position, vectorToPlayer, out RaycastHit hit, _sightRange);
+        if (ray && hit.collider.gameObject == player)
         {
-            var ray = Physics.Raycast(transform.position, vectorToPlayer, out RaycastHit hit, _sightRange);
-            if (ray && hit.collider.gameObject == player)
-            {
-                MissedPlayerFrames.Reset();
-                Debug.Log("SPOTTED PLAYER");
-            }
-            else
-            {
-                if (MissedPlayerFrames.Push())
-                {
-                    _state = AiState.Patrol;
-                    Debug.Log("PATROLLING");
-                }
-
-                Debug.Log("MISSED PLAYER");
-            }
+            Debug.Log("SPOTTED PLAYER");
+            MissedPlayerFrames.Reset();
+            _state = AiState.Chase;
+        }
+        else
+        {
+            MissedPlayerFrames.Push(Time.deltaTime);
         }
 
-        if (state == AiState.Patrol)
+        if (MissedPlayerFrames.AtMax())
         {
+            _state = AiState.Patrol;
+        }
+        
+
+        if (_state == AiState.Patrol)
+        {
+            Debug.unityLogger.Log("Patrol");
             if (!_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance)
             {
                 _agent.SetDestination(_waypoints[Random.Range(0, _waypoints.Count)].position);
             }
-        } else if (state == AiState.Chase)
+        } else if (_state == AiState.Chase)
         {
             Debug.unityLogger.Log("Chase");
+            _agent.SetDestination(player.transform.position);
         }
         
 
