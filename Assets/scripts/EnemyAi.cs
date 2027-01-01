@@ -50,13 +50,14 @@ public class EnemyAi : MonoBehaviour
         var ray = Physics.Raycast(transform.position, vectorToPlayer, out RaycastHit hit, _sightRange);
         if (ray && hit.collider.gameObject == player)
         {
-            Debug.Log("SPOTTED PLAYER");
+            Debug.Log("spooted");
             MissedPlayerFrames.Reset();
             _state = AiState.Chase;
         }
         else
         {
             MissedPlayerFrames.Push(Time.deltaTime);
+            Debug.Log("missed=" + MissedPlayerFrames.Value);
         }
 
         if (MissedPlayerFrames.AtMax())
@@ -67,17 +68,14 @@ public class EnemyAi : MonoBehaviour
 
         if (_state == AiState.Patrol)
         {
-            Debug.unityLogger.Log("Patrol");
             if (!_agent.pathPending && _agent.remainingDistance <= _agent.stoppingDistance)
             {
                 _agent.SetDestination(_waypoints[Random.Range(0, _waypoints.Count)].position);
             }
         } else if (_state == AiState.Chase)
         {
-            Debug.unityLogger.Log("Chase");
+            Debug.Log("Chasing");
             _agent.SetDestination(player.transform.position);
         }
-        
-
     }
 }

@@ -50,5 +50,11 @@ namespace player
 
             return true;
         }
+
+        public bool HoldingItem()
+        {
+            return HeldItem is not null;
+        }
     }
+    
 }

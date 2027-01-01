@@ -35,12 +35,16 @@ public class Player : MonoBehaviour
     // ----- Item Fields -----
     public Interactor interactor;
     
+    // ----- Scene References -----
+    public Transform spawnPoint;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         // ----- Ensure Fields Are Non-Null -----
         Util.EnsureInitialized(cam, "PlayerCam");
         Util.EnsureInitialized(characterController, "PlayerCharacterController");
+        Util.EnsureInitialized(spawnPoint, "SpawnPoint");
 
         move = InputSystem.actions.FindAction("Move");
         jump = InputSystem.actions.FindAction("Jump");
@@ -144,5 +148,27 @@ public class Player : MonoBehaviour
         // ----- Execute Movement -----
         characterController.Move(velocity * Time.deltaTime);
         
+    }
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Enemy"))
+        {
+            PlayerDies();
+        }
+    }
+
+    private void PlayerDies()
+    {
+        if(interactor.HoldingItem()) interactor.Interact();
+        Respawn();
+    }
+
+    private void Respawn()
+    {
+        characterController.enabled = false;
+        characterController.transform.position = spawnPoint.position;
+        velocity = Vector3.zero;
+        characterController.enabled = true;
     }
 }
