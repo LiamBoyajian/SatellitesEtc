@@ -21,7 +21,7 @@ public class EnemyAi : MonoBehaviour
     
     // ----- Config Fields -----
     private readonly ScaledFloat _sightRange = new ScaledFloat(25f);
-    private readonly Counter MissedPlayerFrames = new Counter(0, 25);
+    private readonly Counter MissedPlayerFrames = new Counter(0, 25, 25);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -76,6 +76,15 @@ public class EnemyAi : MonoBehaviour
         {
             Debug.Log("Chasing");
             _agent.SetDestination(player.transform.position);
+        }
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            _state = AiState.Patrol;
+            MissedPlayerFrames.Set(MissedPlayerFrames.Max);
         }
     }
 }

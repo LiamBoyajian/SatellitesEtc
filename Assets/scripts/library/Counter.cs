@@ -54,6 +54,23 @@ namespace library
         {
             return Mathf.Approximately(Value, Min);
         }
-        
+
+        public float Set(float v)
+        {
+            if (v > Max)
+            {
+                Value = Max;
+            }
+            else if (v < Min)
+            {
+                Value = Min;
+            }
+            else
+            {
+                Value = v;
+            }
+
+            return Value;
+        }
     }
 }
