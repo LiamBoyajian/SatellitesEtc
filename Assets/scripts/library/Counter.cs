@@ -29,7 +29,10 @@ namespace library
             Value = value ?? min;
         }
         
-        public bool Push(float v)
+        /**
+         * <returns>true if value == max</returns>
+         */
+        public bool Push(float v = 1)
         {
             var startEqual = Mathf.Approximately(Value, Max);
             if (!startEqual)

@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using library;
 using Scenes.classes;
-using UnityEditor.Rendering.Universal;
 using UnityEngine;
 using UnityEngine.AI;
 using Random = UnityEngine.Random;
@@ -21,7 +20,7 @@ public class EnemyAi : MonoBehaviour
     
     // ----- Config Fields -----
     private readonly ScaledFloat _sightRange = new ScaledFloat(25f);
-    private readonly Counter MissedPlayerFrames = new Counter(0, 25, 25);
+    private readonly Counter MissedPlayerFrames = new Counter(0, 7.5f, 7.5f);
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -36,7 +35,6 @@ public class EnemyAi : MonoBehaviour
         _state = AiState.Patrol;
     }
     
-    private float _elapsedTime = 0;
     // Update is called once per frame
     void Update()
     {
@@ -50,14 +48,12 @@ public class EnemyAi : MonoBehaviour
         var ray = Physics.Raycast(transform.position, vectorToPlayer, out RaycastHit hit, _sightRange);
         if (ray && hit.collider.gameObject == player)
         {
-            Debug.Log("spooted");
             MissedPlayerFrames.Reset();
             _state = AiState.Chase;
         }
         else
         {
             MissedPlayerFrames.Push(Time.deltaTime);
-            Debug.Log("missed=" + MissedPlayerFrames.Value);
         }
 
         if (MissedPlayerFrames.AtMax())
@@ -74,7 +70,6 @@ public class EnemyAi : MonoBehaviour
             }
         } else if (_state == AiState.Chase)
         {
-            Debug.Log("Chasing");
             _agent.SetDestination(player.transform.position);
         }
     }
